@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.routes.health import router as health_router
-
+from app.routes.subscriptions import router as subscriptions_router
 
 app = FastAPI(title=settings.APP_NAME)
 
@@ -22,3 +22,4 @@ def root():
 
 
 app.include_router(health_router, prefix=settings.API_PREFIX)
+app.include_router(subscriptions_router, prefix=settings.API_PREFIX)
